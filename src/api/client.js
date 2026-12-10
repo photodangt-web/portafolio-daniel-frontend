@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const LOCAL_API_URL = 'http://localhost:7070/api/v1'
-const PROD_API_URL = 'https://apiportafolio.lionsoftgt.site/api/v1'
+const PROD_API_URL = 'https://apiportafolio.lionsofttech.online/api/v1'
 
 function isLocalHost() {
   const host = globalThis.location?.hostname
@@ -13,7 +13,13 @@ function getApiUrl() {
   const fallback = isLocalHost() ? LOCAL_API_URL : PROD_API_URL
 
   try {
-    return new URL(configuredUrl || fallback).toString().replace(/\/$/, '')
+    const url = new URL(configuredUrl || fallback)
+    // Las rutas del backend viven bajo /api/v1: si la variable de entorno
+    // trae solo el dominio, se completa el prefijo para no pegarle a /auth/login.
+    if (!/\/api\/v\d+\/?$/.test(url.pathname)) {
+      url.pathname = `${url.pathname.replace(/\/$/, '')}/api/v1`
+    }
+    return url.toString().replace(/\/$/, '')
   } catch {
     return fallback
   }

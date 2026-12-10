@@ -9,7 +9,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      VITE_API_URL: https://apiportafolio.lionsoftgt.site/api/v1
+      VITE_API_URL: https://apiportafolio.lionsofttech.online/api/v1
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_API_URL: https://apiportafolio.lionsoftgt.site/api/v1
+          VITE_API_URL: https://apiportafolio.lionsofttech.online/api/v1
           VITE_TELEGRAM_BOT_TOKEN: ${{ secrets.VITE_TELEGRAM_BOT_TOKEN }}
           VITE_TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
       - name: Pull Vercel project
@@ -29,7 +29,7 @@ jobs:
       - name: Build Vercel output
         run: npx vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
         env:
-          VITE_API_URL: https://apiportafolio.lionsoftgt.site/api/v1
+          VITE_API_URL: https://apiportafolio.lionsofttech.online/api/v1
           VITE_TELEGRAM_BOT_TOKEN: ${{ secrets.VITE_TELEGRAM_BOT_TOKEN }}
           VITE_TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
       - name: Deploy

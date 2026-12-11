@@ -49,3 +49,4 @@ coverage/
 # Optional local photo (agrégala tú; no forzar binarios grandes)
 # Si quieres versionar tu foto, quita la línea de abajo:
 # public/profile.png
+.env.production

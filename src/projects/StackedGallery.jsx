@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReduce
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import SafeImage from './SafeImage'
 import { useLightbox } from './ImageLightbox'
+import SpotlightGallery from './SpotlightGallery'
 
 function StackCard({ src, alt, index, total, progress }) {
   const y = useTransform(progress, (value) => {
@@ -230,7 +231,7 @@ function GridGallery({ items, alt, open }) {
   )
 }
 
-export default function StackedGallery({ images = [], alt = 'Captura del proyecto', layout = 'stack' }) {
+export default function StackedGallery({ images = [], alt = 'Captura del proyecto', layout = 'stack', show = true }) {
   const ref = useRef(null)
   const reducedMotion = useReducedMotion()
   const { open } = useLightbox()
@@ -270,6 +271,7 @@ export default function StackedGallery({ images = [], alt = 'Captura del proyect
   }, [items.length, progress])
 
   if (!items.length) return null
+  if (layout === 'spotlight') return <SpotlightGallery items={items} alt={alt} open={open} show={show} />
   if (layout === 'film') return <FilmGallery items={items} alt={alt} open={open} />
   if (layout === 'grid') return <GridGallery items={items} alt={alt} open={open} />
   if (layout === 'marquee') return <MarqueeGallery items={items} alt={alt} open={open} />

@@ -365,36 +365,109 @@ function ShowcaseBody() {
     return () => window.clearTimeout(timer)
   }, [slug, project])
 
+  // Siempre apunta a la versión más reciente de go() (depende del slide activo).
+  const goRef = useRef(go)
+  goRef.current = go
+  const lightboxOpen = useRef(isOpen)
+  lightboxOpen.current = isOpen
+
   useEffect(() => {
     const root = scroller.current
     if (!root) return undefined
+
+    // Rueda / trackpad: un gesto = un slide, igual que los botones.
+    // - Se acumula el desplazamiento hasta un umbral (una muesca del mouse o un swipe corto).
+    // - Tras avanzar, se ignoran los eventos hasta que la rueda quede quieta: la inercia
+    //   del trackpad no puede saltar varias páginas.
+    // - La página nunca se desplaza de forma nativa, así que no queda a medias.
+    const THRESHOLD = 40
+    const QUIET_MS = 220
+    const MIN_LOCK_MS = 750
+    const gesture = { sum: 0, lockedAt: 0, lastEvent: 0, lastAbs: 0, resetTimer: 0 }
+
+    const normalize = (event) => {
+      if (event.deltaMode === 1) return event.deltaY * 16
+      if (event.deltaMode === 2) return event.deltaY * root.clientHeight
+      return event.deltaY
+    }
+
+    const canScrollInside = (node, delta) => {
+      if (!node) return false
+      if (delta > 0) return node.scrollTop + node.clientHeight < node.scrollHeight - 1
+      return node.scrollTop > 0
+    }
+
     const onWheel = (event) => {
+      if (lightboxOpen.current) return
+      // Gestos horizontales (tiras de miniaturas, carruseles) se dejan pasar.
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+      const delta = normalize(event)
+      if (!delta) return
+
+      // Texto largo con scroll propio: se desplaza dentro; en el borde, cambia de slide.
       const markdown = event.target.closest?.('.project-markdown-scroll')
-      if (markdown) {
+      if (canScrollInside(markdown, delta)) {
         event.preventDefault()
-        markdown.scrollTop += event.deltaY
+        markdown.scrollTop += delta
+        gesture.lastEvent = event.timeStamp
         return
       }
-      const bounds = galleryBounds()
-      if (!bounds) {
-        event.preventDefault()
-        return
+
+      event.preventDefault()
+      const now = event.timeStamp
+      const abs = Math.abs(delta)
+      const quiet = now - gesture.lastEvent > QUIET_MS
+      const sinceLock = now - gesture.lockedAt
+      // Un swipe nuevo durante la inercia se reconoce porque el delta vuelve a crecer.
+      const freshSwipe = sinceLock > MIN_LOCK_MS && abs > 24 && abs > gesture.lastAbs * 1.8
+      gesture.lastEvent = now
+      gesture.lastAbs = abs
+
+      if (gesture.lockedAt) {
+        if (sinceLock < MIN_LOCK_MS || (!quiet && !freshSwipe)) return
+        gesture.lockedAt = 0
+        gesture.sum = 0
       }
-      const next = root.scrollTop + event.deltaY
-      if (next < bounds.start || next > bounds.end) {
-        event.preventDefault()
-        root.scrollTop = Math.max(bounds.start, Math.min(bounds.end, next))
+
+      if (quiet || Math.sign(delta) !== Math.sign(gesture.sum)) gesture.sum = 0
+      gesture.sum += delta
+      window.clearTimeout(gesture.resetTimer)
+      gesture.resetTimer = window.setTimeout(() => { gesture.sum = 0 }, QUIET_MS)
+
+      if (Math.abs(gesture.sum) >= THRESHOLD) {
+        gesture.lockedAt = now
+        const direction = gesture.sum > 0 ? 1 : -1
+        gesture.sum = 0
+        goRef.current(direction)
       }
     }
+
     const onTouchMove = (event) => {
       if (event.target.closest?.('.project-markdown-scroll')) return
       if (!galleryBounds()) event.preventDefault()
     }
+
+    // Al cambiar el tamaño de la ventana, volver a alinear el slide actual.
+    let resizeTimer = 0
+    const onResize = () => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(() => {
+        const frame = frames[activeRef.current]
+        const element = frame && document.getElementById(frame.id)
+        if (!element || frame.stacked) return
+        root.scrollTo({ top: frameOffset(root, element), behavior: 'auto' })
+      }, 120)
+    }
+
     root.addEventListener('wheel', onWheel, { passive: false })
     root.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('resize', onResize)
     return () => {
       root.removeEventListener('wheel', onWheel)
       root.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('resize', onResize)
+      window.clearTimeout(gesture.resetTimer)
+      window.clearTimeout(resizeTimer)
     }
   }, [frames, project])
 

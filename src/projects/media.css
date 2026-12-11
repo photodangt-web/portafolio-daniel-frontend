@@ -1,0 +1,373 @@
+/* ───────────── Escenario cinematográfico (slides con video o galería spotlight) ───────────── */
+.project-slide-grid.has-media.is-cinematic {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1rem, 2.5vh, 2rem);
+  padding: 5rem clamp(1rem, 4vw, 3.5rem) 6.5rem;
+  text-align: center;
+}
+.project-slide-grid.is-cinematic .project-slide-copy {
+  width: min(46rem, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+.project-slide-grid.is-cinematic .project-block-copy { margin-inline: auto; }
+.project-slide-grid.is-cinematic .project-block-heading.is-h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
+.project-slide-grid.is-cinematic .project-slide-media,
+.project-slide-media.is-bleed:has(.spotlight) {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+/* ───────────── Video ───────────── */
+.cinema {
+  position: relative;
+  /* Lo más grande posible sin salirse de la pantalla (16:9 limitado por la altura disponible). */
+  width: min(100%, 76rem, calc((100svh - 20rem) * 16 / 9));
+  min-width: min(100%, 22rem);
+  isolation: isolate;
+}
+.cinema-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fg) 22%, transparent), transparent);
+  background-size: cover;
+  background-position: center;
+  filter: blur(70px) saturate(160%);
+  opacity: .55;
+  transform: scale(1.12);
+  transition: opacity .8s ease;
+}
+.cinema.is-playing .cinema-glow { opacity: .35; }
+.cinema-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  background: #000;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent),
+    0 40px 120px -40px rgba(0, 0, 0, .75);
+}
+.cinema-screen iframe,
+.cinema-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+  object-fit: contain;
+}
+.cinema-poster {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 40%, #1d1d22, #050506);
+  color: #fff;
+  cursor: pointer;
+}
+.cinema-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 1.4s cubic-bezier(.16, 1, .3, 1), filter 1s ease;
+}
+.cinema-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0,0,0,.05), rgba(0,0,0,.55) 75%),
+    linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55));
+  transition: opacity .6s ease;
+}
+.cinema-poster:hover img,
+.cinema-poster:focus-visible img { transform: scale(1.07); filter: saturate(115%); }
+.cinema-poster:hover .cinema-shade { opacity: .7; }
+.cinema-play {
+  position: relative;
+  display: grid;
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .45);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, .6);
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1), background .4s ease, color .4s ease;
+}
+.cinema-play svg { margin-left: .2rem; }
+.cinema-poster:hover .cinema-play { transform: scale(1.1); background: #fff; color: #0a0a0b; }
+.cinema-play-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .6);
+  animation: cinema-pulse 2.4s cubic-bezier(.16, 1, .3, 1) infinite;
+}
+@keyframes cinema-pulse {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.cinema-label {
+  position: absolute;
+  left: clamp(1rem, 2.4vw, 1.75rem);
+  bottom: clamp(.9rem, 2.2vw, 1.5rem);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* ───────────── Galería spotlight ───────────── */
+.spotlight {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  overflow-x: clip;
+  min-width: 0;
+  padding-block: 1rem .5rem;
+  user-select: none;
+}
+.project-slide-media.is-bleed .spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  align-content: center;
+  padding: 5rem 0 7.5rem;
+}
+.spotlight-ambient {
+  position: absolute;
+  z-index: -1;
+  inset: -10% -5%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%);
+}
+.spotlight-ambient-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(80px) saturate(170%);
+  opacity: .5;
+  transform: scale(1.2);
+}
+.spotlight-stage {
+  position: relative;
+  height: min(56svh, 46rem);
+  perspective: 1600px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.spotlight-stage:active { cursor: grabbing; }
+.spotlight-card {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(68vw, calc(min(56svh, 46rem) * 16 / 10));
+  margin-left: calc(min(68vw, calc(min(56svh, 46rem) * 16 / 10)) / -2);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  border-radius: clamp(1rem, 2vw, 1.6rem);
+  background: color-mix(in srgb, var(--fg) 6%, #000);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent),
+    0 50px 120px -50px rgba(0, 0, 0, .8);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.spotlight-fill {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) brightness(.6) saturate(140%);
+}
+.spotlight-card img,
+.spotlight-card video,
+.spotlight-card .project-media-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 1.2s cubic-bezier(.16, 1, .3, 1);
+}
+.spotlight-card.is-active { cursor: zoom-in; }
+.spotlight-card.is-active:hover img { transform: scale(1.035); }
+.spotlight-expand {
+  position: absolute;
+  right: .9rem;
+  bottom: .9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .8rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, .55);
+  border: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 550;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s cubic-bezier(.16, 1, .3, 1);
+}
+.spotlight-card.is-active:hover .spotlight-expand,
+.spotlight-card.is-active:focus-visible .spotlight-expand { opacity: 1; transform: none; }
+
+.spotlight-bar {
+  display: flex;
+  width: min(44rem, calc(100% - 2rem));
+  margin: clamp(1.25rem, 3vh, 2rem) auto 0;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  background: color-mix(in srgb, var(--bg-card) 70%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+.spotlight-arrow {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
+  transition: background .3s ease, transform .3s ease;
+}
+.spotlight-arrow:hover { background: var(--fg); color: var(--bg); transform: scale(1.06); }
+.spotlight-strip {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: .4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: .1rem;
+}
+.spotlight-strip::-webkit-scrollbar { display: none; }
+.spotlight-strip button {
+  flex-shrink: 0;
+  width: 3.6rem;
+  height: 2.3rem;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  border-radius: .55rem;
+  opacity: .4;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: opacity .3s ease, outline-color .3s ease, width .4s cubic-bezier(.16, 1, .3, 1);
+}
+.spotlight-strip button:hover { opacity: .8; }
+.spotlight-strip button.is-active { width: 4.6rem; opacity: 1; outline-color: var(--fg); }
+.spotlight-strip img,
+.spotlight-strip video,
+.spotlight-strip .project-media-fallback { width: 100%; height: 100%; object-fit: cover; }
+.spotlight-count {
+  flex-shrink: 0;
+  padding-inline: .3rem;
+  font-size: .85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.spotlight-count em { font-style: normal; color: var(--fg-faint); }
+
+/* ───────────── Visor a pantalla completa: miniaturas y videos ───────────── */
+.project-lightbox-stage video {
+  display: block;
+  max-width: 92vw;
+  max-height: 76vh;
+  border-radius: 1.4rem;
+}
+.project-lightbox-strip {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 1.1rem;
+  display: flex;
+  max-width: calc(100% - 2rem);
+  gap: .4rem;
+  overflow-x: auto;
+  padding: .35rem;
+  border-radius: 1rem;
+  transform: translateX(-50%);
+  scrollbar-width: none;
+}
+.project-lightbox-strip::-webkit-scrollbar { display: none; }
+.project-lightbox-strip button {
+  flex-shrink: 0;
+  width: 3.4rem;
+  height: 2.3rem;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  border-radius: .5rem;
+  opacity: .45;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: opacity .3s ease, outline-color .3s ease;
+}
+.project-lightbox-strip button.is-active { opacity: 1; outline-color: #fff; }
+.project-lightbox-strip img,
+.project-lightbox-strip video,
+.project-lightbox-strip .project-media-fallback { width: 100%; height: 100%; object-fit: cover; }
+
+/* ───────────── Móvil ───────────── */
+@media (max-width: 720px) {
+  .project-slide-grid.has-media.is-cinematic {
+    padding: 5rem 0 7.5rem;
+  }
+  .project-slide-grid.is-cinematic .project-slide-copy { padding-inline: 1.5rem; }
+  .cinema {
+    width: calc(100% - 1.25rem);
+    min-width: 0;
+  }
+  .cinema-glow { inset: 0; filter: blur(50px) saturate(160%); }
+  .spotlight-stage { height: min(52svh, calc(86vw * .8)); }
+  .spotlight-card {
+    width: 86vw;
+    margin-left: -43vw;
+  }
+  .spotlight-expand { opacity: 1; transform: none; }
+  .spotlight-bar { width: calc(100% - 1.25rem); }
+  .spotlight-strip button { width: 2.8rem; height: 2rem; }
+  .spotlight-strip button.is-active { width: 3.6rem; }
+  .project-lightbox-stage img,
+  .project-lightbox-stage .project-media-fallback { border-radius: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-play-ring { animation: none; opacity: 0; }
+  .cinema-poster img,
+  .spotlight-card img { transition: none; }
+}

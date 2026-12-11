@@ -4,7 +4,8 @@ import remarkGfm from 'remark-gfm'
 import SafeImage from './SafeImage'
 import StackedGallery from './StackedGallery'
 import { useLightbox } from './ImageLightbox'
-import { embedUrl } from './slides'
+import CinemaVideo from './CinemaVideo'
+import './media.css'
 import { resolveMediaUrl } from '../api/client'
 import { Reveal } from './Sweep'
 
@@ -87,20 +88,8 @@ function ImageBlock({ block, alt }) {
   )
 }
 
-function VideoBlock({ block, title }) {
-  const src = embedUrl(block.url)
-  if (!src) return null
-  return (
-    <div className="project-video">
-      <iframe
-        src={src}
-        title={title}
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-      />
-    </div>
-  )
+function VideoBlock({ block, title, show }) {
+  return <CinemaVideo url={block.url} title={title} show={show} />
 }
 
 function HeroBlock({ block, show }) {
@@ -167,8 +156,8 @@ function BlockView({ block, project, show }) {
   if (block.type === 'paragraph') return <Paragraph block={block} show={show} />
   if (block.type === 'table') return <TableBlock block={block} show={show} />
   if (block.type === 'image') return <Reveal show={show} delay={0.12}><ImageBlock block={block} alt={project.title} /></Reveal>
-  if (block.type === 'gallery') return <StackedGallery images={block.images} alt={block.alt || project.title} layout={block.layout || 'stack'} />
-  if (block.type === 'video') return <Reveal show={show} delay={0.12}><VideoBlock block={block} title={project.title} /></Reveal>
+  if (block.type === 'gallery') return <StackedGallery images={block.images} alt={block.alt || project.title} layout={block.layout || 'stack'} show={show} />
+  if (block.type === 'video') return <VideoBlock block={block} title={project.title} show={show} />
   if (block.type === 'hero') return <HeroBlock block={block} show={show} />
   if (block.type === 'markdown') return <MarkdownBlock block={block} show={show} />
   if (block.type === 'columns') return <ColumnsBlock block={block} project={project} show={show} />
@@ -197,16 +186,19 @@ export default function SlideBlocks({ blocks = [], project, isActive = false }) 
     else if (block.type === 'paragraph') copy.push(<Paragraph key={block.id} block={block} show={isActive} />)
     else if (block.type === 'table') copy.push(<TableBlock key={block.id} block={block} show={isActive} />)
     else if (block.type === 'image') media.push(<Reveal key={block.id} show={isActive} delay={0.12}><ImageBlock block={block} alt={project.title} /></Reveal>)
-    else if (block.type === 'gallery') media.push(<StackedGallery key={block.id} images={block.images} alt={block.alt || project.title} layout={block.layout || 'stack'} />)
-    else if (block.type === 'video') media.push(<Reveal key={block.id} show={isActive} delay={0.12}><VideoBlock block={block} title={project.title} /></Reveal>)
+    else if (block.type === 'gallery') media.push(<StackedGallery key={block.id} images={block.images} alt={block.alt || project.title} layout={block.layout || 'stack'} show={isActive} />)
+    else if (block.type === 'video') media.push(<VideoBlock key={block.id} block={block} title={project.title} show={isActive} />)
   })
 
   const galleryOnly = media.length === 1 && blocks.some((block) => block.type === 'gallery') && !copy.length
 
   if (galleryOnly) return <div className="project-slide-media is-bleed">{media}</div>
 
+  // Video o galería spotlight: escenario amplio, texto centrado arriba y el medio a todo el ancho.
+  const cinematic = blocks.some((block) => block.type === 'video' || (block.type === 'gallery' && block.layout === 'spotlight'))
+
   return (
-    <div className={`project-slide-grid ${media.length ? 'has-media' : 'is-copy'}`}>
+    <div className={`project-slide-grid ${media.length ? 'has-media' : 'is-copy'} ${cinematic ? 'is-cinematic' : ''}`}>
       {copy.length > 0 && <div className="project-slide-copy">{copy}</div>}
       {media.length > 0 && <div className="project-slide-media">{media}</div>}
     </div>

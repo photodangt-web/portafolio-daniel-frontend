@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Minus, Plus, X } from 'lucide-react'
 import SafeImage from './SafeImage'
 import { resolveMediaUrl } from '../api/client'
+import { isVideoSrc } from './slides'
 
 const LightboxContext = createContext({
   open: () => {},
@@ -41,6 +42,16 @@ function ImageLightbox({ state, onClose, onIndex }) {
   const index = state?.index || 0
   const src = images[index]
   const open = Boolean(src)
+  const video = isVideoSrc(src)
+  const swipe = useRef(null)
+  const strip = useRef(null)
+
+  useEffect(() => {
+    const row = strip.current
+    const thumb = row?.children[index]
+    if (!row || !thumb) return
+    row.scrollTo({ left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' })
+  }, [index, open])
 
   useEffect(() => {
     setZoom(1)
@@ -76,7 +87,11 @@ function ImageLightbox({ state, onClose, onIndex }) {
   }
 
   function onPointerDown(event) {
-    if (zoom === 1) return
+    // Sin zoom, arrastrar horizontalmente cambia de imagen (gesto de swipe en móvil).
+    if (zoom === 1) {
+      swipe.current = event.clientX
+      return
+    }
     event.currentTarget.setPointerCapture(event.pointerId)
     dragging.current = { x: event.clientX - pan.x, y: event.clientY - pan.y }
   }
@@ -86,8 +101,13 @@ function ImageLightbox({ state, onClose, onIndex }) {
     setPan({ x: event.clientX - dragging.current.x, y: event.clientY - dragging.current.y })
   }
 
-  function onPointerUp() {
+  function onPointerUp(event) {
     dragging.current = null
+    if (swipe.current === null) return
+    const delta = event.clientX - swipe.current
+    swipe.current = null
+    if (delta < -50 && index < images.length - 1) onIndex(index + 1)
+    if (delta > 50 && index > 0) onIndex(index - 1)
   }
 
   return (
@@ -151,8 +171,9 @@ function ImageLightbox({ state, onClose, onIndex }) {
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
-            onDoubleClick={() => changeZoom(zoom === 1 ? 2 : 1)}
-            style={{ cursor: zoom > 1 ? 'grab' : 'zoom-in' }}
+            onPointerCancel={() => { swipe.current = null; dragging.current = null }}
+            onDoubleClick={() => !video && changeZoom(zoom === 1 ? 2 : 1)}
+            style={{ cursor: video ? 'default' : zoom > 1 ? 'grab' : 'zoom-in', touchAction: zoom > 1 ? 'none' : 'pan-y' }}
           >
             <motion.div
               key={src}
@@ -160,9 +181,26 @@ function ImageLightbox({ state, onClose, onIndex }) {
               animate={{ opacity: 1, scale: zoom, x: pan.x, y: pan.y }}
               transition={{ type: 'spring', stiffness: 260, damping: 28 }}
             >
-              <SafeImage src={resolveMediaUrl(src)} alt="" />
+              {video
+                ? <video src={resolveMediaUrl(src)} controls autoPlay playsInline />
+                : <SafeImage src={resolveMediaUrl(src)} alt="" draggable={false} />}
             </motion.div>
           </motion.div>
+          {images.length > 1 && (
+            <div className="project-chrome project-lightbox-strip" ref={strip} onClick={(event) => event.stopPropagation()}>
+              {images.map((item, itemIndex) => (
+                <button
+                  type="button"
+                  key={`${item}-${itemIndex}`}
+                  className={itemIndex === index ? 'is-active' : ''}
+                  onClick={() => onIndex(itemIndex)}
+                  aria-label={`Ver ${itemIndex + 1}`}
+                >
+                  {isVideoSrc(item) ? <video src={resolveMediaUrl(item)} muted preload="metadata" /> : <SafeImage src={item} alt="" />}
+                </button>
+              ))}
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

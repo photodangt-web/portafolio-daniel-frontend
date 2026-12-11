@@ -50,7 +50,7 @@ export function fallbackSlides(project) {
       blocks: [
         block('heading', { level: 2, text: 'Recorrido visual' }),
         block('paragraph', { text: 'Las piezas que dan forma al proyecto, una sobre otra.' }),
-        block('gallery', { images: project.gallery }),
+        block('gallery', { images: project.gallery, layout: 'spotlight' }),
       ],
     })
   } else if (project.coverImage) {
@@ -83,7 +83,7 @@ export function emptyBlock(type, extra = {}) {
   if (type === 'heading') return block('heading', { level: 2, text: '' })
   if (type === 'paragraph') return block('paragraph', { text: '' })
   if (type === 'image') return block('image', { src: '', alt: '' })
-  if (type === 'gallery') return block('gallery', { images: [], layout: extra.layout || 'stack' })
+  if (type === 'gallery') return block('gallery', { images: [], layout: extra.layout || 'spotlight' })
   if (type === 'video') return block('video', { url: '' })
   if (type === 'hero') return block('hero', { src: '', title: '', text: '', align: 'left', ctaLabel: '', url: '' })
   if (type === 'markdown') return block('markdown', { text: '' })

@@ -140,6 +140,7 @@ function BlockEditor({ block, onChange, onRemove, onMove, index, total, nested =
         <div>
           <Field label="Estilo">
             <select className={inputClass} value={block.layout || 'stack'} onChange={(event) => set({ layout: event.target.value })}>
+              <option value="spotlight">Spotlight inmersivo (recomendado)</option>
               <option value="stack">Cartas apiladas</option>
               <option value="film">Carrusel editorial</option>
               <option value="grid">Mosaico interactivo</option>

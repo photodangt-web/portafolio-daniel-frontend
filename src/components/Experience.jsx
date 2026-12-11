@@ -28,10 +28,10 @@ export default function Experience({ experience, header }) {
                   layout: { type: 'spring', stiffness: 320, damping: 28 },
                   opacity: { duration: 0.45, delay: index * 0.08 },
                 }}
-                className={`overflow-hidden rounded-[1.35rem] border transition-colors duration-300 ${
+                className={`overflow-hidden rounded-[1.35rem]  transition-colors duration-300 ${
                   isOpen
-                    ? 'border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.25)]'
-                    : 'border-[var(--border)] bg-[var(--bg-card)]/50 hover:border-[var(--border-strong)]'
+                    ? 'border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.25)]'
+                    : 'border-[var(--border)]   hover:border-[var(--border-strong)]'
                 }`}
               >
                 <button
@@ -42,7 +42,7 @@ export default function Experience({ experience, header }) {
                   <motion.span
                     animate={{ rotate: isOpen ? 90 : 0 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-soft)] text-[var(--fg)]"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl  border-[var(--border)] bg-[var(--bg-soft)] text-[var(--fg)]"
                   >
                     <ChevronRight size={16} />
                   </motion.span>

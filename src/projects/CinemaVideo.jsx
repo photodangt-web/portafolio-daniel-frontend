@@ -16,7 +16,8 @@ function videoSource(url = '') {
     const parsed = new URL(embed)
     if (parsed.hostname.includes('player.vimeo.com')) {
       const id = parsed.pathname.split('/').filter(Boolean).pop()
-      const params = new URLSearchParams({ autoplay: '1', title: '0', byline: '0', portrait: '0', badge: '0', dnt: '1', color: 'ffffff' })
+      // quality=1080p: arranca en Full HD en lugar de "Auto" (si el video tiene esa resolución).
+      const params = new URLSearchParams({ autoplay: '1', quality: '1080p', title: '0', byline: '0', portrait: '0', badge: '0', dnt: '1', color: 'ffffff' })
       const hash = parsed.searchParams.get('h')
       if (hash) params.set('h', hash)
       return { kind: 'vimeo', id, play: `https://player.vimeo.com/video/${id}?${params}`, original: value }

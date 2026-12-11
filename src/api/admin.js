@@ -24,7 +24,8 @@ export const adminApi = {
       const data = new FormData()
       data.append('file', file)
       if (alt) data.append('alt', alt)
-      return apiClient.post('/admin/media', data, { onUploadProgress })
+      // Videos pesados tardan más de 10 s: sin límite de tiempo para la subida.
+      return apiClient.post('/admin/media', data, { onUploadProgress, timeout: 0 })
     },
     duplicate: (id) => apiClient.post(`/admin/media/${id}/duplicate`),
     remove: (id) => apiClient.delete(`/admin/media/${id}`),

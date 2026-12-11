@@ -8,5 +8,5 @@ export const portfolioApi = {
   getProject: (slug) => apiClient.get(`/projects/${slug}`),
   getSectionHeaders: () => apiClient.get('/section-headers'),
   getLeadFields: () => apiClient.get('/lead-form/fields'),
-  submitLead: (data) => apiClient.post('/leads', data, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  submitLead: (data) => apiClient.post('/leads', data, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120000 }),
 }

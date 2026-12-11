@@ -24,7 +24,7 @@ function MediaItem({ src, alt, active }) {
   // La imagen se ve completa (sin recortes) sobre un relleno difuminado de sí misma.
   return (
     <>
-      <span className="spotlight-fill" style={{ backgroundImage: `url(${resolveMediaUrl(src)})` }} aria-hidden="true" />
+      <span className="gspot-fill" style={{ backgroundImage: `url(${resolveMediaUrl(src)})` }} aria-hidden="true" />
       <SafeImage src={src} alt={alt} draggable={false} />
     </>
   )
@@ -93,7 +93,7 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
 
   return (
     <motion.section
-      className="spotlight"
+      className="gspot"
       aria-roledescription="carrusel"
       aria-label={alt}
       initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -101,12 +101,12 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
       transition={{ duration: show ? 1.1 : 0.3, delay: show ? 0.12 : 0, ease }}
     >
       {/* Fondo ambiental: la imagen activa difuminada tiñe toda la escena. */}
-      <div className="spotlight-ambient" aria-hidden="true">
+      <div className="gspot-ambient" aria-hidden="true">
         <AnimatePresence initial={false}>
           {!isVideoSrc(current) && (
             <motion.div
               key={current}
-              className="spotlight-ambient-layer"
+              className="gspot-ambient-layer"
               style={{ backgroundImage: `url(${resolveMediaUrl(current)})` }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -118,7 +118,7 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
       </div>
 
       <motion.div
-        className="spotlight-stage"
+        className="gspot-stage"
         drag={total > 1 ? 'x' : false}
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.18}
@@ -138,7 +138,7 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
             <motion.button
               type="button"
               key={`${src}-${index}`}
-              className={`spotlight-card ${isActive ? 'is-active' : ''}`}
+              className={`gspot-card ${isActive ? 'is-active' : ''}`}
               initial={false}
               animate={cardPose(offset, compact)}
               transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 26, mass: 0.9 }}
@@ -149,7 +149,7 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
             >
               <MediaItem src={src} alt={`${alt} ${index + 1}`} active={isActive && show} />
               {isActive && (
-                <span className="spotlight-expand" aria-hidden="true">
+                <span className="gspot-expand" aria-hidden="true">
                   <Maximize2 size={15} /> {compact ? 'Ampliar' : 'Clic para ampliar'}
                 </span>
               )}
@@ -159,11 +159,11 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
       </motion.div>
 
       {total > 1 && (
-        <div className="spotlight-bar">
-          <button type="button" className="spotlight-arrow" onClick={() => go(-1)} aria-label="Anterior">
+        <div className="gspot-bar">
+          <button type="button" className="gspot-arrow" onClick={() => go(-1)} aria-label="Anterior">
             <ArrowLeft size={18} />
           </button>
-          <div className="spotlight-strip" ref={strip}>
+          <div className="gspot-strip" ref={strip}>
             {items.map((src, index) => (
               <button
                 type="button"
@@ -176,10 +176,10 @@ export default function SpotlightGallery({ items, alt, open, show = true }) {
               </button>
             ))}
           </div>
-          <span className="spotlight-count">
+          <span className="gspot-count">
             {String(active + 1).padStart(2, '0')}<em>/{String(total).padStart(2, '0')}</em>
           </span>
-          <button type="button" className="spotlight-arrow" onClick={() => go(1)} aria-label="Siguiente">
+          <button type="button" className="gspot-arrow" onClick={() => go(1)} aria-label="Siguiente">
             <ArrowRight size={18} />
           </button>
         </div>

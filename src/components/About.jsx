@@ -20,7 +20,7 @@ export default function About({ about, profile, header }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="spotlight-card p-7 md:p-9 lg:col-span-7"
+          className=" p-7 md:p-9 lg:col-span-7"
         >
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--fg)] text-sm font-bold text-[var(--accent-fg)]">
@@ -44,7 +44,7 @@ export default function About({ about, profile, header }) {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+        <div className="grid grid-cols-2 gap-4 lg:col-span-5  " >
           {about.highlights.map((h, i) => (
             <motion.div
               key={h.label}
@@ -57,7 +57,9 @@ export default function About({ about, profile, header }) {
                 ease: [0.16, 1, 0.3, 1],
               }}
               whileHover={{ y: -6, scale: 1.02 }}
-              className="spotlight-card flex min-h-[140px] flex-col justify-between p-5 md:p-6"
+                 
+              className="card-new    flex min-h-[140px] flex-col justify-between p-5 md:p-6"
+           
               onMouseMove={(e) => {
                 const el = e.currentTarget
                 const r = el.getBoundingClientRect()

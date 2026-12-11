@@ -152,6 +152,10 @@ body {
 p, li, blockquote, figcaption, label, td, th, dd, dt {
   font-weight: 400;
 }
+.card-new {
+    border-radius: 27px;
+    background: #8585850f;
+}
 
 h1, h2 {
   font-weight: 400;

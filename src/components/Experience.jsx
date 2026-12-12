@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import Section from './Section'
 
 export default function Experience({ experience, header }) {
-  const [open, setOpen] = useState(0)
+  const [open, setOpen] = useState(-1)
 
   return (
     <Section

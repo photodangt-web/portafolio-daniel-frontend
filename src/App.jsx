@@ -103,7 +103,7 @@ function Portfolio() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--fg)]">
-      <Atmosphere />
+      <Atmosphere variant="grain" />
       <main className="relative z-10">
         <Hero profile={portfolioProfile} />
         <About profile={portfolioProfile} about={portfolioAbout} header={headers.about} />

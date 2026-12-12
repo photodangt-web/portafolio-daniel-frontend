@@ -5,7 +5,7 @@ import HeroPhoto from './HeroPhoto'
 
 const heroButtonStyles = {
   filled: 'bg-[var(--accent)] text-[var(--accent-fg)] shadow-lg',
-  outline: 'glass text-[var(--fg)] hover:border-[var(--border-strong)]',
+  outline: 'glass text-[var(--fg)] hover:bg-[var(--bg-soft)]',
   soft: 'bg-[var(--bg-soft)] text-[var(--fg)] hover:bg-[var(--bg-card)]',
 }
 
@@ -164,9 +164,9 @@ export default function Hero({ profile }) {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-12 max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]/60 font-mono text-[11px] leading-relaxed text-[var(--fg-muted)] backdrop-blur-md"
+            className="mt-12 max-w-lg overflow-hidden rounded-2xl bg-[var(--bg-card)]/60 font-mono text-[11px] leading-relaxed text-[var(--fg-muted)] backdrop-blur-md"
           >
-            <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-4 py-2.5">
+            <div className="flex items-center gap-1.5 px-4 pb-1 pt-3">
               <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />

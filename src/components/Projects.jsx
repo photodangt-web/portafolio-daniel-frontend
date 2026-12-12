@@ -61,7 +61,7 @@ function TiltCard({ project, index }) {
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           {project.featured && (
-            <span className="mb-2 inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--bg-soft)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+            <span className="mb-2 inline-flex items-center rounded-full bg-[var(--bg-soft)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
               Featured
             </span>
           )}
@@ -80,7 +80,7 @@ function TiltCard({ project, index }) {
       <Link
         to={project.slug ? `/proyectos/${project.slug}` : '#'}
         aria-label={`Abrir recorrido de ${project.title}`}
-        className="relative mb-5 h-36 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]"
+        className="relative mb-5 h-36 overflow-hidden rounded-xl bg-[var(--bg-soft)]"
         style={{ transform: 'translateZ(16px)' }}
       >
         {previewImage ? <SafeImage src={previewImage} alt={project.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="absolute inset-0 opacity-80" style={{ background: `radial-gradient(circle at 20% 30%, var(--fg) 0%, transparent 28%), radial-gradient(circle at 80% 70%, var(--fg-faint) 0%, transparent 32%), linear-gradient(135deg, transparent 40%, var(--border) 40%, var(--border) 41%, transparent 41%)`, opacity: 0.15 }} />}
@@ -89,7 +89,6 @@ function TiltCard({ project, index }) {
           <span className="h-1.5 flex-1 rounded-full bg-[var(--fg)]/20" />
           <span className="h-1.5 w-1/3 rounded-full bg-[var(--fg)]/10" />
         </div>
-        <div className="absolute right-3 top-3 h-8 w-8 rounded-lg border border-[var(--border)] bg-[var(--bg-card)]/80 backdrop-blur" />
       </Link>
 
       <p className="flex-1 text-sm leading-relaxed text-[var(--fg-muted)]">
@@ -100,7 +99,7 @@ function TiltCard({ project, index }) {
         {project.tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-md border border-[var(--border)] bg-[var(--bg-soft)]/80 px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
+            className="rounded-md bg-[var(--bg-soft)]/80 px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)]"
           >
             {tag}
           </li>
@@ -108,7 +107,7 @@ function TiltCard({ project, index }) {
       </ul>
 
       <div
-        className="mt-6 flex items-center gap-5 border-t border-[var(--border)] pt-4"
+        className="mt-6 flex items-center gap-5"
         style={{ transform: 'translateZ(20px)' }}
       >
         <Link

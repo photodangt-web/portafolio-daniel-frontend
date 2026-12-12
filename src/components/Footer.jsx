@@ -4,7 +4,7 @@ export default function Footer({ profile }) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative z-10 border-t border-[var(--border)] pb-28 pt-12">
+    <footer className="relative z-10 pb-28 pt-12">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}

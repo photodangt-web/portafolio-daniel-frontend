@@ -167,7 +167,7 @@ export default function Contact({ profile, header }) {
   }
 
   const field =
-    'w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)]/50 px-4 py-3.5 text-sm text-[var(--fg)] outline-none transition-all placeholder:text-[var(--fg-faint)] focus:border-[var(--border-strong)] focus:bg-[var(--bg-card)] focus:ring-4 focus:ring-[var(--ring)]'
+    'w-full rounded-2xl bg-[var(--bg-soft)]/50 px-4 py-3.5 text-sm text-[var(--fg)] outline-none transition-all placeholder:text-[var(--fg-faint)] focus:bg-[var(--bg-card)] focus:ring-4 focus:ring-[var(--ring)]'
 
   return (
     <Section
@@ -215,7 +215,7 @@ export default function Contact({ profile, header }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--bg-card)] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.2)] md:p-8"
+          className="rounded-[1.5rem] bg-[var(--bg-card)] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.2)] md:p-8"
           noValidate
         >
           <AnimatePresence mode="wait">

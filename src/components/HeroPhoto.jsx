@@ -24,16 +24,7 @@ export default function HeroPhoto({ profile }) {
       transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:max-w-none"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2"
-      >
-        <div className="absolute inset-0 rounded-full border border-dashed border-[var(--border-strong)] opacity-60" />
-        <div className="absolute inset-[8%] rounded-full border border-[var(--border)] opacity-50" />
-        <div className="absolute inset-[18%] rounded-full border border-[var(--border)] opacity-40" />
-      </div>
-
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--bg-card)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[var(--bg-card)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[var(--bg)]/40 via-transparent to-transparent"

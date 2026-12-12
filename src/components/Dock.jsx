@@ -49,7 +49,7 @@ function DockIcon({ item, mouseX, active }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            className="pointer-events-none absolute -top-10 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg)] shadow-lg"
+            className="pointer-events-none absolute -top-10 whitespace-nowrap rounded-lg bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg)] shadow-lg"
           >
             {item.label}
           </motion.span>
@@ -65,9 +65,9 @@ function DockIcon({ item, mouseX, active }) {
         aria-label={item.label}
       >
         <span
-          className={`flex h-full w-full items-center justify-center rounded-2xl border transition-colors duration-300 ${active
-              ? 'border-[var(--border-strong)] bg-[var(--fg)] text-[var(--accent-fg)] shadow-lg'
-              : 'border-[var(--border)] bg-[var(--bg-card)]/80 text-[var(--fg)] hover:bg-[var(--bg-soft)]'
+          className={`flex h-full w-full items-center justify-center rounded-2xl transition-colors duration-300 ${active
+              ? 'bg-[var(--fg)] text-[var(--accent-fg)] shadow-lg'
+              : 'bg-[var(--bg-card)]/80 text-[var(--fg)] hover:bg-[var(--bg-soft)]'
             }`}
         >
           <item.Icon
@@ -153,7 +153,7 @@ export default function Dock({ variant = 'floating', placement = 'bottom' }) {
           />
         ))}
 
-        <div className="mx-1 h-10 w-px self-center bg-[var(--border-strong)]" />
+        <div className="w-1.5" aria-hidden />
 
         <motion.button
           type="button"
@@ -161,7 +161,7 @@ export default function Dock({ variant = 'floating', placement = 'bottom' }) {
           whileHover={{ scale: 1.12, y: -6 }}
           whileTap={{ scale: 0.9 }}
           transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-          className="relative mb-0 flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]/80 text-[var(--fg)] transition-colors hover:bg-[var(--bg-soft)] md:h-12 md:w-12"
+          className="relative mb-0 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-card)]/80 text-[var(--fg)] transition-colors hover:bg-[var(--bg-soft)] md:h-12 md:w-12"
           aria-label={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
           title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
         >

@@ -1,12 +1,4 @@
-export default function Atmosphere({ variant = 'mesh' }) {
-  if (variant === 'grain') {
-    return (
-      <div className="atmosphere" aria-hidden>
-        <div className="atmosphere-grain" />
-      </div>
-    )
-  }
-
+export default function Atmosphere() {
   return (
     <div className="atmosphere" aria-hidden>
       <div className="atmosphere-mesh" />

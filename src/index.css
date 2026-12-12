@@ -117,7 +117,7 @@
   --glow: rgba(255, 255, 255, 0.04);
   --dock: rgba(22, 22, 28, 0.55);
   --dock-border: rgba(255, 255, 255, 0.12);
-  --dock-shadow: 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  --dock-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
   --accent: #f4f4f5;
   --accent-fg: #0a0a0b;
   --ring: rgba(255, 255, 255, 0.12);
@@ -242,14 +242,12 @@ h3 {
   background: var(--bg-elevated);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
 }
 
 .glass-strong {
   background: var(--dock);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--dock-border);
   box-shadow: var(--dock-shadow);
 }
 
@@ -283,16 +281,6 @@ h3 {
   pointer-events: none;
 }
 
-/* Matte film grain (landing page): flat background + static fractal noise */
-.atmosphere-grain {
-  position: absolute;
-  inset: 0;
-  opacity: var(--grain-opacity, .07);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-}
-.dark .atmosphere-grain { --grain-opacity: .11; }
-
 @keyframes mesh-drift {
   0% {
     transform: translate(0, 0) scale(1);
@@ -317,9 +305,8 @@ h3 {
   position: relative;
   overflow: hidden;
   background: var(--bg-card);
-  border: 1px solid var(--border);
   border-radius: 1.25rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease;
 }
 
 .spotlight-card::before {
@@ -1755,7 +1742,6 @@ h3 {
   .stack-grid { grid-template-columns: repeat(auto-fill, 5.25rem); gap: .85rem; }
 }
 .stack-tile {
-  --edge: color-mix(in srgb, var(--fg) 15%, transparent);
   position: relative;
   display: grid;
   place-items: center;
@@ -1765,20 +1751,6 @@ h3 {
   border-radius: 1rem;
   background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 5%, var(--bg-card)), var(--bg) 85%);
   transition: opacity .35s ease, filter .35s ease;
-}
-/* Hairline border lit from the top that fades out towards the bottom */
-.stack-tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(180deg, var(--edge), transparent 75%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  transition: background .35s ease;
 }
 /* Cursor spotlight */
 .stack-tile::after {
@@ -1791,8 +1763,6 @@ h3 {
   transition: opacity .35s ease;
   pointer-events: none;
 }
-.stack-tile:hover,
-.stack-tile:focus-visible { --edge: color-mix(in srgb, var(--fg) 38%, transparent); }
 .stack-tile:hover::after,
 .stack-tile:focus-visible::after { opacity: 1; }
 .stack-grid:hover .stack-tile:not(:hover):not(:focus-visible) { opacity: .45; filter: grayscale(.85); }
@@ -1889,12 +1859,11 @@ h3 {
   height: 1.15rem;
 }
 .contact-chip.is-outline {
-  border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--fg-muted);
 }
 .contact-chip.is-outline:hover {
-  border-color: var(--border-strong);
+  background: var(--bg-soft);
   color: var(--fg);
 }
 .contact-chip.is-filled {

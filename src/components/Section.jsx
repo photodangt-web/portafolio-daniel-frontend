@@ -28,8 +28,7 @@ export default function Section({
           className="mb-14 max-w-2xl"
         >
           {eyebrow && (
-            <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--fg-faint)]">
-              <span className="h-px w-6 bg-[var(--fg-faint)]" />
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--fg-faint)]">
               {eyebrow}
             </p>
           )}

@@ -28,10 +28,10 @@ export default function Experience({ experience, header }) {
                   layout: { type: 'spring', stiffness: 320, damping: 28 },
                   opacity: { duration: 0.45, delay: index * 0.08 },
                 }}
-                className={`overflow-hidden rounded-[1.35rem]  transition-colors duration-300 ${
+                className={`overflow-hidden rounded-[1.35rem] transition-colors duration-300 ${
                   isOpen
-                    ? 'border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.25)]'
-                    : 'border-[var(--border)]   hover:border-[var(--border-strong)]'
+                    ? 'bg-[var(--bg-card)] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.25)]'
+                    : 'hover:bg-[var(--bg-card)]/60'
                 }`}
               >
                 <button
@@ -42,7 +42,7 @@ export default function Experience({ experience, header }) {
                   <motion.span
                     animate={{ rotate: isOpen ? 90 : 0 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl  border-[var(--border)] bg-[var(--bg-soft)] text-[var(--fg)]"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-soft)] text-[var(--fg)]"
                   >
                     <ChevronRight size={16} />
                   </motion.span>
@@ -74,7 +74,7 @@ export default function Experience({ experience, header }) {
                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[var(--border)] px-5 pb-6 pt-4 md:px-7 md:pb-7">
+                      <div className="px-5 pb-6 pt-1 md:px-7 md:pb-7 md:pl-[4.75rem]">
                         <p className="max-w-2xl text-sm leading-relaxed text-[var(--fg-muted)]">
                           {job.description}
                         </p>
@@ -85,7 +85,7 @@ export default function Experience({ experience, header }) {
                               initial={{ opacity: 0, y: 10 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.05 + hi * 0.06 }}
-                              className="flex gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]/60 px-3.5 py-3 text-sm text-[var(--fg)]"
+                              className="flex gap-2 rounded-xl bg-[var(--bg-soft)]/60 px-3.5 py-3 text-sm text-[var(--fg)]"
                             >
                               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--fg)]" />
                               {h}
